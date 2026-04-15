@@ -3,40 +3,28 @@
 <body>
 <section th:fragment="aboutEnvironment" class="px-4 py-4 space-y-4">
   <!-- About Us -->
-  <div class="relative rounded-3xl overflow-hidden aspect-[4/3]">
-    <img
-      src="https://ext.same-assets.com/1719384165/4260607541.jpeg"
-      alt="Nomad team"
-      class="w-full h-full object-cover"
-    />
-    <div class="absolute inset-0 bg-black/30"></div>
+  <div class="relative rounded-3xl overflow-hidden aspect-[4/3] bg-gradient-to-br from-slate-900 to-blue-900 flex items-center justify-center">
+    <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px); background-size: 40px 40px;"></div>
+    <div class="absolute inset-0 bg-black/20"></div>
     <div class="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4">
       <h2 class="text-3xl md:text-4xl font-black mb-2 hero-text">About Us</h2>
-      <p class="text-lg mb-6 hero-text">13 Years of Quality Goods</p>
-      <a
-        href="#"
-        class="inline-block bg-white text-black font-semibold px-6 py-2.5 rounded-full hover:bg-gray-100 transition-colors btn-primary text-sm"
-      >
+      <p class="text-lg mb-6 hero-text">Your Trusted IT Hardware Partner Since 2010</p>
+      <a href="#" class="inline-block bg-white text-black font-semibold px-6 py-2.5 rounded-full hover:bg-gray-100 transition-colors btn-primary text-sm">
         Learn More
       </a>
     </div>
   </div>
 
-  <!-- Environment -->
-  <div class="relative rounded-3xl overflow-hidden aspect-[4/3]">
-    <img
-      src="https://ext.same-assets.com/1719384165/3078384636.jpeg"
-      alt="Running in nature"
-      class="w-full h-full object-cover"
-    />
-    <div class="absolute inset-0 bg-black/30"></div>
+  <!-- Eco Commitment -->
+  <div class="relative rounded-3xl overflow-hidden aspect-[4/3] bg-gradient-to-br from-green-900 to-emerald-800 flex items-center justify-center">
+    <div class="absolute inset-0 opacity-20 flex items-center justify-center">
+      <svg class="w-48 h-48 text-green-300" fill="currentColor" viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2-8 2C8 5 5 11 5 11s-.33.95-.5 2c-.12-.91-.25-1.89-.5-2.97C5 5 10 3 17 8z"/></svg>
+    </div>
+    <div class="absolute inset-0 bg-black/20"></div>
     <div class="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4">
       <p class="text-base mb-1 hero-text">Our Commitment to</p>
-      <h2 class="text-3xl md:text-4xl font-black mb-6 hero-text">The Environment</h2>
-      <a
-        href="#"
-        class="inline-block bg-white text-black font-semibold px-6 py-2.5 rounded-full hover:bg-gray-100 transition-colors btn-primary text-sm"
-      >
+      <h2 class="text-3xl md:text-4xl font-black mb-6 hero-text">Eco-Responsible Tech</h2>
+      <a href="#" class="inline-block bg-white text-black font-semibold px-6 py-2.5 rounded-full hover:bg-gray-100 transition-colors btn-primary text-sm">
         Learn More
       </a>
     </div>

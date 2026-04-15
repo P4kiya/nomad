@@ -10,4 +10,24 @@ public class HomeController {
     public String home() {
         return "index";
     }
+
+    @GetMapping("/laptops")
+    public String laptops() {
+        return "laptops";
+    }
+
+    @GetMapping("/product/{id}")
+    public String product() {
+        return "product";
+    }
+
+    @GetMapping("/panel")
+    public String panel() {
+        return "panel";
+    }
+
+    @GetMapping("/checkout")
+    public String checkout() {
+        return "checkout";
+    }
 }

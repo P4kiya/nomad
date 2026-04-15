@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<section th:fragment="rockyPointBand" class="mx-4 my-4 rounded-3xl overflow-hidden bg-white shadow-sm">
+  <!-- Banner -->
+  <div class="relative aspect-[3/4] md:aspect-[16/10] bg-gradient-to-br from-gray-900 to-gray-700 flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 50% 50%, #60a5fa 0%, transparent 60%);"></div>
+    <svg class="w-40 h-40 md:w-64 md:h-64 text-blue-400 opacity-40" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2H7C5.9 5 5 5.9 5 7v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z"/>
+    </svg>
+  </div>
+
+  <!-- Content -->
+  <div class="text-center py-10 px-4 bg-white">
+    <p class="text-gray-600 mb-2">Featured Component</p>
+    <h2 class="text-3xl md:text-4xl font-black mb-6">
+      Intel Core Ultra 9<br />285K Processor
+    </h2>
+    <a href="#" class="inline-block bg-black text-white font-semibold px-8 py-3 rounded-full hover:bg-gray-800 transition-colors btn-primary">
+      Shop CPUs
+    </a>
+  </div>
+</section>
+</body>
+</html>

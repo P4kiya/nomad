@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laptops — TechZone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body class="min-h-screen bg-white">
+
+  <div th:replace="~{fragments/header :: header}"></div>
+
+  <!-- Page content pushed below fixed header -->
+  <div class="pt-28">
+
+    <!-- ── Category Hero ── -->
+    <section class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-800 px-6 py-14 text-white">
+      <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <!-- Breadcrumb -->
+          <p class="text-blue-300 text-sm mb-2">
+            <a href="/" class="hover:text-white transition-colors">Home</a>
+            <span class="mx-2">/</span>
+            <span>Laptops</span>
+          </p>
+          <h1 class="text-4xl md:text-5xl font-black mb-2">Laptops</h1>
+          <p class="text-blue-200 text-base">48 products — gaming, ultrabooks, workstations &amp; more</p>
+        </div>
+        <!-- Sort -->
+        <select class="bg-white/10 border border-white/20 text-white text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-blue-400 cursor-pointer">
+          <option>Sort: Featured</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Newest First</option>
+          <option>Best Rated</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- ── Main Layout ── -->
+    <div class="max-w-6xl mx-auto px-4 py-10 flex flex-col lg:flex-row gap-8">
+
+      <!-- ── Filters Sidebar ── -->
+      <aside class="w-full lg:w-60 shrink-0">
+        <div class="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm sticky top-28 space-y-6">
+
+          <!-- Brand -->
+          <div>
+            <h3 class="font-bold text-sm mb-3 uppercase tracking-wide text-gray-800">Brand</h3>
+            <div class="space-y-2 text-sm text-gray-600">
+              <label class="flex items-center gap-2 cursor-pointer hover:text-blue-700">
+                <input type="checkbox" class="rounded accent-blue-600" /> Apple
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-blue-700">
+                <input type="checkbox" class="rounded accent-blue-600" checked /> Asus
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-blue-700">
+                <input type="checkbox" class="rounded accent-blue-600" /> Dell
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-blue-700">
+                <input type="checkbox" class="rounded accent-blue-600" /> HP
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-blue-700">
+                <input type="checkbox" class="rounded accent-blue-600" /> Lenovo
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-blue-700">
+                <input type="checkbox" class="rounded accent-blue-600" /> MSI
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-blue-700">
+                <input type="checkbox" class="rounded accent-blue-600" /> Razer
+              </label>
+            </div>
+          </div>
+
+          <hr class="border-gray-100" />
+
+          <!-- Price Range -->
+          <div>
+            <h3 class="font-bold text-sm mb-3 uppercase tracking-wide text-gray-800">Price</h3>
+            <div class="space-y-2 text-sm text-gray-600">
+              <label class="flex items-center gap-2 cursor-pointer hover:text-blue-700">
+                <input type="radio" name="price" class="accent-blue-600" /> Under $600
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-blue-700">
+                <input type="radio" name="price" class="accent-blue-600" checked /> $600 – $1,200
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-blue-700">
+                <input type="radio" name="price" class="accent-blue-600" /> $1,200 – $2,000
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-blue-700">
+                <input type="radio" name="price" class="accent-blue-600" /> Over $2,000
+              </label>
+            </div>
+          </div>
+
+          <hr class="border-gray-100" />
+
+          <!-- RAM -->
+          <div>
+            <h3 class="font-bold text-sm mb-3 uppercase tracking-wide text-gray-800">RAM</h3>
+            <div class="flex flex-wrap gap-2 text-sm">
+              <button class="px-3 py-1 rounded-full border border-gray-200 hover:border-blue-600 hover:text-blue-600 transition-colors">8 GB</button>
+              <button class="px-3 py-1 rounded-full border border-blue-600 text-blue-600 font-semibold">16 GB</button>
+              <button class="px-3 py-1 rounded-full border border-gray-200 hover:border-blue-600 hover:text-blue-600 transition-colors">32 GB</button>
+              <button class="px-3 py-1 rounded-full border border-gray-200 hover:border-blue-600 hover:text-blue-600 transition-colors">64 GB</button>
+            </div>
+          </div>
+
+          <hr class="border-gray-100" />
+
+          <!-- Storage -->
+          <div>
+            <h3 class="font-bold text-sm mb-3 uppercase tracking-wide text-gray-800">Storage</h3>
+            <div class="flex flex-wrap gap-2 text-sm">
+              <button class="px-3 py-1 rounded-full border border-gray-200 hover:border-blue-600 hover:text-blue-600 transition-colors">256 GB</button>
+              <button class="px-3 py-1 rounded-full border border-blue-600 text-blue-600 font-semibold">512 GB</button>
+              <button class="px-3 py-1 rounded-full border border-gray-200 hover:border-blue-600 hover:text-blue-600 transition-colors">1 TB</button>
+              <button class="px-3 py-1 rounded-full border border-gray-200 hover:border-blue-600 hover:text-blue-600 transition-colors">2 TB</button>
+            </div>
+          </div>
+
+          <hr class="border-gray-100" />
+
+          <!-- GPU -->
+          <div>
+            <h3 class="font-bold text-sm mb-3 uppercase tracking-wide text-gray-800">GPU</h3>
+            <div class="space-y-2 text-sm text-gray-600">
+              <label class="flex items-center gap-2 cursor-pointer hover:text-blue-700">
+                <input type="checkbox" class="rounded accent-blue-600" /> Integrated
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-blue-700">
+                <input type="checkbox" class="rounded accent-blue-600" checked /> NVIDIA RTX
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-blue-700">
+                <input type="checkbox" class="rounded accent-blue-600" /> AMD Radeon
+              </label>
+            </div>
+          </div>
+
+          <button class="w-full mt-2 bg-blue-700 text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-blue-600 transition-colors btn-primary">
+            Apply Filters
+          </button>
+        </div>
+      </aside>
+
+      <!-- ── Product Grid ── -->
+      <div class="flex-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+
+          <!-- Product Card 1 -->
+          <a href="/product/1" class="bg-white border border-gray-100 rounded-2xl overflow-hidden product-card shadow-sm hover:shadow-md">
+            <div class="relative bg-gradient-to-br from-slate-100 to-slate-200 aspect-[4/3] flex items-center justify-center p-6">
+              <span class="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">BEST SELLER</span>
+              <svg class="w-28 h-28 text-slate-400" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-blue-600 font-semibold mb-1">ASUS</p>
+              <h3 class="font-bold text-sm md:text-base leading-snug mb-1">ROG Zephyrus G16</h3>
+              <p class="text-gray-500 text-xs mb-3">Intel Core Ultra 9 | RTX 4090 | 32GB RAM | 2TB SSD</p>
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-black">$2,799</span>
+                <button type="button" onclick="event.preventDefault(); addToCart()" class="bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-blue-600 transition-colors">Add to Cart</button>
+              </div>
+            </div>
+          </a>
+
+          <!-- Product Card 2 -->
+          <a href="#" class="bg-white border border-gray-100 rounded-2xl overflow-hidden product-card shadow-sm hover:shadow-md">
+            <div class="relative bg-gradient-to-br from-blue-50 to-blue-100 aspect-[4/3] flex items-center justify-center p-6">
+              <span class="absolute top-3 left-3 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">SAVE 15%</span>
+              <svg class="w-28 h-28 text-blue-300" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-blue-600 font-semibold mb-1">DELL</p>
+              <h3 class="font-bold text-sm md:text-base leading-snug mb-1">XPS 15 (2025)</h3>
+              <p class="text-gray-500 text-xs mb-3">Intel Core Ultra 7 | RTX 4060 | 16GB RAM | 1TB SSD</p>
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-lg font-black">$1,699</span>
+                  <span class="text-xs text-gray-400 line-through ml-2">$1,999</span>
+                </div>
+                <button type="button" onclick="event.preventDefault(); addToCart()" class="bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-blue-600 transition-colors">Add to Cart</button>
+              </div>
+            </div>
+          </a>
+
+          <!-- Product Card 3 -->
+          <a href="#" class="bg-white border border-gray-100 rounded-2xl overflow-hidden product-card shadow-sm hover:shadow-md">
+            <div class="relative bg-gradient-to-br from-gray-100 to-gray-200 aspect-[4/3] flex items-center justify-center p-6">
+              <svg class="w-28 h-28 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-blue-600 font-semibold mb-1">APPLE</p>
+              <h3 class="font-bold text-sm md:text-base leading-snug mb-1">MacBook Pro 16" M4 Pro</h3>
+              <p class="text-gray-500 text-xs mb-3">Apple M4 Pro | 24GB RAM | 512GB SSD | Liquid Retina</p>
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-black">$2,499</span>
+                <button type="button" onclick="event.preventDefault(); addToCart()" class="bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-blue-600 transition-colors">Add to Cart</button>
+              </div>
+            </div>
+          </a>
+
+          <!-- Product Card 4 -->
+          <a href="#" class="bg-white border border-gray-100 rounded-2xl overflow-hidden product-card shadow-sm hover:shadow-md">
+            <div class="relative bg-gradient-to-br from-indigo-50 to-indigo-100 aspect-[4/3] flex items-center justify-center p-6">
+              <span class="absolute top-3 left-3 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-full">NEW</span>
+              <svg class="w-28 h-28 text-indigo-300" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-blue-600 font-semibold mb-1">LENOVO</p>
+              <h3 class="font-bold text-sm md:text-base leading-snug mb-1">ThinkPad X1 Carbon Gen 13</h3>
+              <p class="text-gray-500 text-xs mb-3">Intel Core Ultra 7 | Intel Arc | 16GB RAM | 512GB SSD</p>
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-black">$1,449</span>
+                <button type="button" onclick="event.preventDefault(); addToCart()" class="bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-blue-600 transition-colors">Add to Cart</button>
+              </div>
+            </div>
+          </a>
+
+          <!-- Product Card 5 -->
+          <a href="#" class="bg-white border border-gray-100 rounded-2xl overflow-hidden product-card shadow-sm hover:shadow-md">
+            <div class="relative bg-gradient-to-br from-red-50 to-red-100 aspect-[4/3] flex items-center justify-center p-6">
+              <svg class="w-28 h-28 text-red-300" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-blue-600 font-semibold mb-1">MSI</p>
+              <h3 class="font-bold text-sm md:text-base leading-snug mb-1">Titan GT77 HX</h3>
+              <p class="text-gray-500 text-xs mb-3">Intel Core i9 | RTX 4080 | 64GB RAM | 2TB SSD</p>
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-black">$3,299</span>
+                <button type="button" onclick="event.preventDefault(); addToCart()" class="bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-blue-600 transition-colors">Add to Cart</button>
+              </div>
+            </div>
+          </a>
+
+          <!-- Product Card 6 -->
+          <a href="#" class="bg-white border border-gray-100 rounded-2xl overflow-hidden product-card shadow-sm hover:shadow-md">
+            <div class="relative bg-gradient-to-br from-emerald-50 to-emerald-100 aspect-[4/3] flex items-center justify-center p-6">
+              <span class="absolute top-3 left-3 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">SAVE 10%</span>
+              <svg class="w-28 h-28 text-emerald-300" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-blue-600 font-semibold mb-1">RAZER</p>
+              <h3 class="font-bold text-sm md:text-base leading-snug mb-1">Blade 16 (2025)</h3>
+              <p class="text-gray-500 text-xs mb-3">Intel Core Ultra 9 | RTX 4070 | 32GB RAM | 1TB SSD</p>
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-lg font-black">$2,249</span>
+                  <span class="text-xs text-gray-400 line-through ml-2">$2,499</span>
+                </div>
+                <button type="button" onclick="event.preventDefault(); addToCart()" class="bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-blue-600 transition-colors">Add to Cart</button>
+              </div>
+            </div>
+          </a>
+
+          <!-- Product Card 7 -->
+          <a href="#" class="bg-white border border-gray-100 rounded-2xl overflow-hidden product-card shadow-sm hover:shadow-md">
+            <div class="relative bg-gradient-to-br from-slate-100 to-blue-100 aspect-[4/3] flex items-center justify-center p-6">
+              <svg class="w-28 h-28 text-slate-400" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-blue-600 font-semibold mb-1">HP</p>
+              <h3 class="font-bold text-sm md:text-base leading-snug mb-1">Spectre x360 14</h3>
+              <p class="text-gray-500 text-xs mb-3">Intel Core Ultra 7 | Intel Arc | 32GB RAM | 1TB SSD</p>
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-black">$1,699</span>
+                <button type="button" onclick="event.preventDefault(); addToCart()" class="bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-blue-600 transition-colors">Add to Cart</button>
+              </div>
+            </div>
+          </a>
+
+          <!-- Product Card 8 -->
+          <a href="#" class="bg-white border border-gray-100 rounded-2xl overflow-hidden product-card shadow-sm hover:shadow-md">
+            <div class="relative bg-gradient-to-br from-violet-50 to-violet-100 aspect-[4/3] flex items-center justify-center p-6">
+              <span class="absolute top-3 left-3 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-full">NEW</span>
+              <svg class="w-28 h-28 text-violet-300" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-blue-600 font-semibold mb-1">ASUS</p>
+              <h3 class="font-bold text-sm md:text-base leading-snug mb-1">Zenbook Pro 14 OLED</h3>
+              <p class="text-gray-500 text-xs mb-3">AMD Ryzen 9 | RTX 4060 | 16GB RAM | 1TB SSD</p>
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-black">$1,399</span>
+                <button type="button" onclick="event.preventDefault(); addToCart()" class="bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-blue-600 transition-colors">Add to Cart</button>
+              </div>
+            </div>
+          </a>
+
+          <!-- Product Card 9 -->
+          <a href="#" class="bg-white border border-gray-100 rounded-2xl overflow-hidden product-card shadow-sm hover:shadow-md">
+            <div class="relative bg-gradient-to-br from-amber-50 to-amber-100 aspect-[4/3] flex items-center justify-center p-6">
+              <svg class="w-28 h-28 text-amber-300" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-blue-600 font-semibold mb-1">LENOVO</p>
+              <h3 class="font-bold text-sm md:text-base leading-snug mb-1">Legion Pro 7i Gen 9</h3>
+              <p class="text-gray-500 text-xs mb-3">Intel Core i9 | RTX 4080 | 32GB RAM | 1TB SSD</p>
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-black">$2,499</span>
+                <button type="button" onclick="event.preventDefault(); addToCart()" class="bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-blue-600 transition-colors">Add to Cart</button>
+              </div>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- ── Pagination ── -->
+        <div class="flex justify-center items-center gap-2 mt-12">
+          <button class="w-9 h-9 rounded-full border border-gray-200 text-gray-400 hover:border-blue-600 hover:text-blue-600 transition-colors flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button class="w-9 h-9 rounded-full bg-blue-700 text-white font-semibold text-sm">1</button>
+          <button class="w-9 h-9 rounded-full border border-gray-200 text-gray-600 hover:border-blue-600 hover:text-blue-600 transition-colors text-sm">2</button>
+          <button class="w-9 h-9 rounded-full border border-gray-200 text-gray-600 hover:border-blue-600 hover:text-blue-600 transition-colors text-sm">3</button>
+          <span class="text-gray-400 text-sm px-1">...</span>
+          <button class="w-9 h-9 rounded-full border border-gray-200 text-gray-600 hover:border-blue-600 hover:text-blue-600 transition-colors text-sm">6</button>
+          <button class="w-9 h-9 rounded-full border border-gray-200 text-gray-400 hover:border-blue-600 hover:text-blue-600 transition-colors flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

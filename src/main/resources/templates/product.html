@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASUS ROG Zephyrus G16 — TechZone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body class="min-h-screen bg-white">
+
+  <div th:replace="~{fragments/header :: header}"></div>
+
+  <div class="pt-28">
+
+    <!-- ── Breadcrumb ── -->
+    <div class="max-w-6xl mx-auto px-4 py-4 text-sm text-gray-500 flex items-center gap-2">
+      <a href="/" class="hover:text-blue-700 transition-colors">Home</a>
+      <span>/</span>
+      <a href="/laptops" class="hover:text-blue-700 transition-colors">Laptops</a>
+      <span>/</span>
+      <span class="text-gray-800 font-medium">ASUS ROG Zephyrus G16</span>
+    </div>
+
+    <!-- ── Product Main Section ── -->
+    <section class="max-w-6xl mx-auto px-4 pb-16">
+      <div class="flex flex-col lg:flex-row gap-10">
+
+        <!-- ── Left: Image Gallery ── -->
+        <div class="w-full lg:w-1/2 flex flex-col gap-4">
+
+          <!-- Main Image -->
+          <div id="main-image" class="relative bg-gradient-to-br from-slate-100 to-slate-200 rounded-3xl aspect-[4/3] flex items-center justify-center overflow-hidden">
+            <svg class="w-48 h-48 text-slate-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/>
+            </svg>
+            <span class="absolute top-4 left-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">BEST SELLER</span>
+          </div>
+
+          <!-- Thumbnails -->
+          <div class="grid grid-cols-4 gap-3">
+            <button onclick="setThumb(this, 'slate')" class="thumb-btn bg-gradient-to-br from-slate-100 to-slate-200 rounded-xl aspect-square flex items-center justify-center border-2 border-blue-600">
+              <svg class="w-8 h-8 text-slate-400" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+            </button>
+            <button onclick="setThumb(this, 'blue')" class="thumb-btn bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl aspect-square flex items-center justify-center border-2 border-transparent hover:border-blue-300 transition-colors">
+              <svg class="w-8 h-8 text-blue-300" fill="currentColor" viewBox="0 0 24 24"><path d="M20 5H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 5H5v-2h2v2zm0-3H5v-2h2v2zm0-3H5V8h2v2zm10 6h-8v-2h8v2zm0-3h-2v-2h2v2zm0-3h-2V8h2v2zm3 6h-2v-2h2v2zm0-3h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg>
+            </button>
+            <button onclick="setThumb(this, 'violet')" class="thumb-btn bg-gradient-to-br from-violet-50 to-violet-100 rounded-xl aspect-square flex items-center justify-center border-2 border-transparent hover:border-blue-300 transition-colors">
+              <svg class="w-8 h-8 text-violet-300" fill="currentColor" viewBox="0 0 24 24"><path d="M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2H7C5.9 5 5 5.9 5 7v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z"/></svg>
+            </button>
+            <button onclick="setThumb(this, 'indigo')" class="thumb-btn bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-xl aspect-square flex items-center justify-center border-2 border-transparent hover:border-blue-300 transition-colors">
+              <svg class="w-8 h-8 text-indigo-300" fill="currentColor" viewBox="0 0 24 24"><path d="M6 2v6H4v4h2v4H2v2h20v-2h-4v-4h2V8h-2V2zm2 0h8v6H8zm0 10h8v4H8z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── Right: Product Info ── -->
+        <div class="w-full lg:w-1/2 flex flex-col gap-5">
+
+          <!-- Brand & Title -->
+          <div>
+            <p class="text-blue-600 text-sm font-bold uppercase tracking-widest mb-1">ASUS ROG</p>
+            <h1 class="text-2xl md:text-3xl font-black leading-snug mb-3">
+              ROG Zephyrus G16 (2025)<br/>Gaming Laptop
+            </h1>
+
+            <!-- Rating -->
+            <div class="flex items-center gap-2 mb-3">
+              <div class="flex text-yellow-400 text-base">
+                &#9733;&#9733;&#9733;&#9733;&#9733;
+              </div>
+              <span class="text-sm text-gray-500">4.9 <span class="text-gray-400">(284 reviews)</span></span>
+            </div>
+
+            <!-- Price -->
+            <div class="flex items-baseline gap-3">
+              <span class="text-3xl font-black text-gray-900">$2,799</span>
+              <span class="text-base text-gray-400 line-through">$3,199</span>
+              <span class="text-sm font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">Save $400</span>
+            </div>
+          </div>
+
+          <hr class="border-gray-100"/>
+
+          <!-- Quick Specs -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-gray-50 rounded-xl p-3">
+              <p class="text-xs text-gray-400 mb-0.5">Processor</p>
+              <p class="text-sm font-semibold">Intel Core Ultra 9 185H</p>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-3">
+              <p class="text-xs text-gray-400 mb-0.5">GPU</p>
+              <p class="text-sm font-semibold">NVIDIA RTX 4090 16GB</p>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-3">
+              <p class="text-xs text-gray-400 mb-0.5">RAM</p>
+              <p class="text-sm font-semibold">32GB DDR5 7200MHz</p>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-3">
+              <p class="text-xs text-gray-400 mb-0.5">Storage</p>
+              <p class="text-sm font-semibold">2TB NVMe PCIe 4.0</p>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-3">
+              <p class="text-xs text-gray-400 mb-0.5">Display</p>
+              <p class="text-sm font-semibold">16" QHD+ 240Hz OLED</p>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-3">
+              <p class="text-xs text-gray-400 mb-0.5">Battery</p>
+              <p class="text-sm font-semibold">90Wh — Up to 10h</p>
+            </div>
+          </div>
+
+          <hr class="border-gray-100"/>
+
+          <!-- Color -->
+          <div>
+            <p class="text-sm font-bold mb-2">Color — <span class="font-normal text-gray-500">Eclipse Gray</span></p>
+            <div class="flex gap-3">
+              <button class="w-8 h-8 rounded-full border-2 border-blue-600 ring-2 ring-blue-300 transition-all" style="background:#374151" title="Eclipse Gray" aria-label="Eclipse Gray"></button>
+              <button class="w-8 h-8 rounded-full border-2 border-transparent hover:border-blue-400 transition-all" style="background:#f0f0f0" title="Moonlight White" aria-label="Moonlight White"></button>
+              <button class="w-8 h-8 rounded-full border-2 border-transparent hover:border-blue-400 transition-all" style="background:#1e3a5f" title="Nebula Blue" aria-label="Nebula Blue"></button>
+            </div>
+          </div>
+
+          <!-- RAM variant -->
+          <div>
+            <p class="text-sm font-bold mb-2">RAM Configuration</p>
+            <div class="flex gap-2 flex-wrap">
+              <button class="px-4 py-2 rounded-xl border-2 border-blue-600 text-blue-700 font-semibold text-sm bg-blue-50">32 GB</button>
+              <button class="px-4 py-2 rounded-xl border-2 border-gray-200 text-gray-600 font-semibold text-sm hover:border-blue-400 transition-colors">64 GB  <span class="text-xs font-normal text-gray-400 ml-1">+$300</span></button>
+            </div>
+          </div>
+
+          <!-- Storage variant -->
+          <div>
+            <p class="text-sm font-bold mb-2">Storage</p>
+            <div class="flex gap-2 flex-wrap">
+              <button class="px-4 py-2 rounded-xl border-2 border-gray-200 text-gray-600 font-semibold text-sm hover:border-blue-400 transition-colors">1 TB</button>
+              <button class="px-4 py-2 rounded-xl border-2 border-blue-600 text-blue-700 font-semibold text-sm bg-blue-50">2 TB</button>
+              <button class="px-4 py-2 rounded-xl border-2 border-gray-200 text-gray-600 font-semibold text-sm hover:border-blue-400 transition-colors">4 TB  <span class="text-xs font-normal text-gray-400 ml-1">+$250</span></button>
+            </div>
+          </div>
+
+          <hr class="border-gray-100"/>
+
+          <!-- Quantity & Add to Cart -->
+          <div class="flex items-center gap-3">
+            <!-- Quantity -->
+            <div class="flex items-center border border-gray-200 rounded-xl overflow-hidden">
+              <button onclick="changeQty(-1)" class="w-10 h-11 text-lg font-bold text-gray-500 hover:bg-gray-50 transition-colors">−</button>
+              <span id="qty" class="w-10 text-center text-sm font-semibold">1</span>
+              <button onclick="changeQty(1)" class="w-10 h-11 text-lg font-bold text-gray-500 hover:bg-gray-50 transition-colors">+</button>
+            </div>
+            <!-- Add to Cart -->
+            <button onclick="addToCart()" class="flex-1 bg-blue-700 text-white font-bold py-3 rounded-xl hover:bg-blue-600 transition-colors btn-primary text-sm">
+              Add to Cart
+            </button>
+            <!-- Wishlist -->
+            <button class="w-11 h-11 rounded-xl border border-gray-200 flex items-center justify-center hover:border-red-300 hover:text-red-500 transition-colors text-gray-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Delivery info -->
+          <div class="flex flex-col gap-2 text-sm text-gray-500">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-green-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+              <span><strong class="text-gray-800">Free shipping</strong> — estimated delivery Apr 18–20</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-green-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+              <span>2-year warranty included</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-green-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+              <span>30-day returns</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Tabs: Description / Specs / Reviews ── -->
+    <section class="border-t border-gray-100 bg-gray-50">
+      <div class="max-w-6xl mx-auto px-4">
+
+        <!-- Tab buttons -->
+        <div class="flex gap-0 border-b border-gray-200 overflow-x-auto">
+          <button onclick="switchTab('description')" id="tab-description"
+            class="tab-btn px-6 py-4 text-sm font-semibold whitespace-nowrap border-b-2 border-blue-700 text-blue-700">
+            Description
+          </button>
+          <button onclick="switchTab('specs')" id="tab-specs"
+            class="tab-btn px-6 py-4 text-sm font-semibold whitespace-nowrap border-b-2 border-transparent text-gray-500 hover:text-gray-800 transition-colors">
+            Full Specifications
+          </button>
+          <button onclick="switchTab('reviews')" id="tab-reviews"
+            class="tab-btn px-6 py-4 text-sm font-semibold whitespace-nowrap border-b-2 border-transparent text-gray-500 hover:text-gray-800 transition-colors">
+            Reviews (284)
+          </button>
+        </div>
+
+        <!-- Tab panels -->
+        <div class="py-10">
+
+          <!-- Description -->
+          <div id="panel-description">
+            <div class="max-w-3xl space-y-4 text-gray-600 text-sm leading-relaxed">
+              <p>
+                The <strong class="text-gray-900">ASUS ROG Zephyrus G16</strong> redefines what a gaming laptop can be. Housed in a sleek CNC-machined aluminum chassis weighing just 1.95 kg, it delivers desktop-class performance without compromising portability.
+              </p>
+              <p>
+                Powered by Intel's latest <strong class="text-gray-900">Core Ultra 9 185H</strong> processor and paired with the <strong class="text-gray-900">NVIDIA GeForce RTX 4090 (16GB GDDR6)</strong>, this machine handles the most demanding AAA games, 4K video editing, and AI workloads with ease.
+              </p>
+              <p>
+                The stunning <strong class="text-gray-900">16-inch QHD+ OLED panel</strong> runs at 240Hz with a 0.2ms response time, covering 100% DCI-P3 color space — certified by Pantone for true-to-life color accuracy. Whether you're gaming or color grading, every pixel is precise.
+              </p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>MUX Switch + NVIDIA Advanced Optimus for maximum GPU performance</li>
+                <li>Tri-fan cooling system with liquid metal compound on CPU</li>
+                <li>PCIe 4.0 x4 NVMe SSD with transfer speeds up to 7,400 MB/s</li>
+                <li>Per-key RGB keyboard with 4-zone ASUS Aura Sync lighting</li>
+                <li>Thunderbolt 4, USB 3.2 Gen 2, HDMI 2.1, SD card reader</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Specs -->
+          <div id="panel-specs" class="hidden">
+            <div class="max-w-3xl">
+              <table class="w-full text-sm">
+                <tbody class="divide-y divide-gray-100">
+                  <tr class="grid grid-cols-2 py-3"><td class="text-gray-400">Brand</td><td class="font-medium">ASUS ROG</td></tr>
+                  <tr class="grid grid-cols-2 py-3"><td class="text-gray-400">Model</td><td class="font-medium">Zephyrus G16 GU605</td></tr>
+                  <tr class="grid grid-cols-2 py-3"><td class="text-gray-400">Processor</td><td class="font-medium">Intel Core Ultra 9 185H — 16C/22T — 5.1GHz</td></tr>
+                  <tr class="grid grid-cols-2 py-3"><td class="text-gray-400">GPU</td><td class="font-medium">NVIDIA GeForce RTX 4090 — 16GB GDDR6X</td></tr>
+                  <tr class="grid grid-cols-2 py-3"><td class="text-gray-400">RAM</td><td class="font-medium">32GB DDR5 7200MHz (2× 16GB SODIMM)</td></tr>
+                  <tr class="grid grid-cols-2 py-3"><td class="text-gray-400">Storage</td><td class="font-medium">2TB Samsung PM9A1 PCIe 4.0 NVMe M.2</td></tr>
+                  <tr class="grid grid-cols-2 py-3"><td class="text-gray-400">Display</td><td class="font-medium">16" QHD+ (2560×1600) OLED — 240Hz — 0.2ms</td></tr>
+                  <tr class="grid grid-cols-2 py-3"><td class="text-gray-400">Color Coverage</td><td class="font-medium">100% DCI-P3 — Pantone Validated</td></tr>
+                  <tr class="grid grid-cols-2 py-3"><td class="text-gray-400">Battery</td><td class="font-medium">90Wh — 240W charger included</td></tr>
+                  <tr class="grid grid-cols-2 py-3"><td class="text-gray-400">Weight</td><td class="font-medium">1.95 kg</td></tr>
+                  <tr class="grid grid-cols-2 py-3"><td class="text-gray-400">OS</td><td class="font-medium">Windows 11 Home</td></tr>
+                  <tr class="grid grid-cols-2 py-3"><td class="text-gray-400">Connectivity</td><td class="font-medium">Wi-Fi 6E — Bluetooth 5.3</td></tr>
+                  <tr class="grid grid-cols-2 py-3"><td class="text-gray-400">Ports</td><td class="font-medium">2× Thunderbolt 4 — 2× USB-A 3.2 — HDMI 2.1 — SD</td></tr>
+                  <tr class="grid grid-cols-2 py-3"><td class="text-gray-400">Keyboard</td><td class="font-medium">Per-key RGB — 1.7mm travel — N-key rollover</td></tr>
+                  <tr class="grid grid-cols-2 py-3"><td class="text-gray-400">Warranty</td><td class="font-medium">2 Years — International</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Reviews -->
+          <div id="panel-reviews" class="hidden max-w-3xl space-y-6">
+
+            <!-- Summary -->
+            <div class="flex items-center gap-8 pb-6 border-b border-gray-200">
+              <div class="text-center">
+                <p class="text-6xl font-black text-gray-900">4.9</p>
+                <div class="flex justify-center text-yellow-400 text-lg my-1">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="text-xs text-gray-400">284 reviews</p>
+              </div>
+              <div class="flex-1 space-y-1.5 text-xs text-gray-500">
+                <div class="flex items-center gap-2"><span class="w-4">5</span><div class="flex-1 h-2 bg-gray-100 rounded-full"><div class="h-2 bg-yellow-400 rounded-full" style="width:88%"></div></div><span>88%</span></div>
+                <div class="flex items-center gap-2"><span class="w-4">4</span><div class="flex-1 h-2 bg-gray-100 rounded-full"><div class="h-2 bg-yellow-400 rounded-full" style="width:8%"></div></div><span>8%</span></div>
+                <div class="flex items-center gap-2"><span class="w-4">3</span><div class="flex-1 h-2 bg-gray-100 rounded-full"><div class="h-2 bg-yellow-400 rounded-full" style="width:3%"></div></div><span>3%</span></div>
+                <div class="flex items-center gap-2"><span class="w-4">2</span><div class="flex-1 h-2 bg-gray-100 rounded-full"><div class="h-2 bg-yellow-400 rounded-full" style="width:1%"></div></div><span>1%</span></div>
+                <div class="flex items-center gap-2"><span class="w-4">1</span><div class="flex-1 h-2 bg-gray-100 rounded-full"><div class="h-2 bg-yellow-400 rounded-full" style="width:0%"></div></div><span>0%</span></div>
+              </div>
+            </div>
+
+            <!-- Review 1 -->
+            <div class="border-b border-gray-100 pb-6">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-blue-100 text-blue-700 font-bold text-sm flex items-center justify-center">JM</div>
+                  <div>
+                    <p class="font-semibold text-sm">James M.</p>
+                    <p class="text-xs text-gray-400">Verified Purchase — Apr 10, 2026</p>
+                  </div>
+                </div>
+                <div class="text-yellow-400 text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              </div>
+              <p class="font-semibold text-sm mb-1">Absolute beast of a machine</p>
+              <p class="text-sm text-gray-600">I've been using this for 3 weeks now for both gaming and 3D rendering. The RTX 4090 is no joke — Blender renders that used to take 2 hours now finish in 20 minutes. The OLED screen is gorgeous, colors are insanely vibrant. Runs a bit warm under full load but the fans do their job.</p>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="border-b border-gray-100 pb-6">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-violet-100 text-violet-700 font-bold text-sm flex items-center justify-center">SL</div>
+                  <div>
+                    <p class="font-semibold text-sm">Sophie L.</p>
+                    <p class="text-xs text-gray-400">Verified Purchase — Apr 2, 2026</p>
+                  </div>
+                </div>
+                <div class="text-yellow-400 text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              </div>
+              <p class="font-semibold text-sm mb-1">Perfect for video editing</p>
+              <p class="text-sm text-gray-600">As a video editor working in 4K ProRes, this laptop handles everything without breaking a sweat. The color accuracy is incredible — I can finally trust my laptop screen for color grading. Lightweight enough to carry around all day too.</p>
+            </div>
+
+            <!-- Review 3 -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 font-bold text-sm flex items-center justify-center">AR</div>
+                  <div>
+                    <p class="font-semibold text-sm">Alex R.</p>
+                    <p class="text-xs text-gray-400">Verified Purchase — Mar 28, 2026</p>
+                  </div>
+                </div>
+                <div class="text-yellow-400 text-sm">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+              </div>
+              <p class="font-semibold text-sm mb-1">Great laptop, pricey but worth it</p>
+              <p class="text-sm text-gray-600">Performance is top-tier, the screen is beautiful. Only minor complaint is battery life drops significantly when gaming — around 1.5 hours. But plugged in, it's a powerhouse. TechZone shipped it next day, great experience overall.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Related Products ── -->
+    <section class="max-w-6xl mx-auto px-4 py-14">
+      <h2 class="text-2xl font-black mb-6">You May Also Like</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+        <a href="/product/2" class="bg-white border border-gray-100 rounded-2xl overflow-hidden product-card shadow-sm">
+          <div class="bg-gradient-to-br from-blue-50 to-blue-100 aspect-square flex items-center justify-center p-4">
+            <svg class="w-16 h-16 text-blue-300" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+          </div>
+          <div class="p-3">
+            <p class="text-xs text-blue-600 font-semibold">DELL</p>
+            <h3 class="font-bold text-sm leading-snug">XPS 15 (2025)</h3>
+            <p class="text-xs text-gray-400 mt-0.5">RTX 4060 · 16GB · 1TB</p>
+            <p class="font-black text-sm mt-2">$1,699</p>
+          </div>
+        </a>
+
+        <a href="/product/3" class="bg-white border border-gray-100 rounded-2xl overflow-hidden product-card shadow-sm">
+          <div class="bg-gradient-to-br from-gray-100 to-gray-200 aspect-square flex items-center justify-center p-4">
+            <svg class="w-16 h-16 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+          </div>
+          <div class="p-3">
+            <p class="text-xs text-blue-600 font-semibold">APPLE</p>
+            <h3 class="font-bold text-sm leading-snug">MacBook Pro 16" M4</h3>
+            <p class="text-xs text-gray-400 mt-0.5">M4 Pro · 24GB · 512GB</p>
+            <p class="font-black text-sm mt-2">$2,499</p>
+          </div>
+        </a>
+
+        <a href="/product/4" class="bg-white border border-gray-100 rounded-2xl overflow-hidden product-card shadow-sm">
+          <div class="bg-gradient-to-br from-red-50 to-red-100 aspect-square flex items-center justify-center p-4">
+            <svg class="w-16 h-16 text-red-300" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+          </div>
+          <div class="p-3">
+            <p class="text-xs text-blue-600 font-semibold">MSI</p>
+            <h3 class="font-bold text-sm leading-snug">Titan GT77 HX</h3>
+            <p class="text-xs text-gray-400 mt-0.5">RTX 4080 · 64GB · 2TB</p>
+            <p class="font-black text-sm mt-2">$3,299</p>
+          </div>
+        </a>
+
+        <a href="/product/5" class="bg-white border border-gray-100 rounded-2xl overflow-hidden product-card shadow-sm">
+          <div class="bg-gradient-to-br from-emerald-50 to-emerald-100 aspect-square flex items-center justify-center p-4">
+            <svg class="w-16 h-16 text-emerald-300" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+          </div>
+          <div class="p-3">
+            <p class="text-xs text-blue-600 font-semibold">RAZER</p>
+            <h3 class="font-bold text-sm leading-snug">Blade 16 (2025)</h3>
+            <p class="text-xs text-gray-400 mt-0.5">RTX 4070 · 32GB · 1TB</p>
+            <p class="font-black text-sm mt-2">$2,249</p>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+  </div>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+
+  <script>
+    // Thumbnail switcher
+    const colors = {
+      slate:  'from-slate-100 to-slate-200',
+      blue:   'from-blue-50 to-blue-100',
+      violet: 'from-violet-50 to-violet-100',
+      indigo: 'from-indigo-50 to-indigo-100'
+    };
+    function setThumb(btn, color) {
+      document.querySelectorAll('.thumb-btn').forEach(b => b.classList.replace('border-blue-600', 'border-transparent'));
+      btn.classList.replace('border-transparent', 'border-blue-600');
+      const main = document.getElementById('main-image');
+      main.className = main.className.replace(/from-\S+ to-\S+/, colors[color]);
+    }
+
+    // Quantity
+    function changeQty(delta) {
+      const el = document.getElementById('qty');
+      const val = Math.max(1, parseInt(el.textContent) + delta);
+      el.textContent = val;
+    }
+
+    // Tabs
+    function switchTab(name) {
+      ['description', 'specs', 'reviews'].forEach(t => {
+        document.getElementById('panel-' + t).classList.add('hidden');
+        const btn = document.getElementById('tab-' + t);
+        btn.classList.remove('border-blue-700', 'text-blue-700');
+        btn.classList.add('border-transparent', 'text-gray-500');
+      });
+      document.getElementById('panel-' + name).classList.remove('hidden');
+      const active = document.getElementById('tab-' + name);
+      active.classList.remove('border-transparent', 'text-gray-500');
+      active.classList.add('border-blue-700', 'text-blue-700');
+    }
+  </script>
+
+</body>
+</html>

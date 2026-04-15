@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<section th:fragment="everydayEssentials" class="py-12 px-4 bg-gray-50">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-black text-center mb-8">Top Sellers</h2>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+
+      <!-- Product 1: Gaming Mouse -->
+      <a href="#" class="bg-white rounded-2xl overflow-hidden product-card">
+        <div class="relative aspect-square p-6 bg-gray-100 flex items-center justify-center">
+          <span class="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full z-10">TOP SELLER</span>
+          <div class="w-full h-full flex items-center justify-center">
+            <svg class="w-24 h-24 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M13 1.07V9h7c0-4.08-3.05-7.44-7-7.93zM4 15c0 4.42 3.58 8 8 8s8-3.58 8-8v-4H4v4zm7-13.93C7.05 1.56 4 4.92 4 9h7V1.07z"/></svg>
+          </div>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-sm md:text-base">Logitech G Pro X Superlight 2</h3>
+          <p class="text-gray-500 text-xs md:text-sm mt-1">Wireless Gaming Mouse</p>
+          <div class="flex gap-1.5 mt-3">
+            <button type="button" class="w-4 h-4 md:w-5 md:h-5 rounded-full border border-gray-300 color-swatch" style="background-color:#1a1a1a" title="Black" aria-label="Black"></button>
+            <button type="button" class="w-4 h-4 md:w-5 md:h-5 rounded-full border border-gray-300 color-swatch" style="background-color:#f0f0f0" title="White" aria-label="White"></button>
+          </div>
+        </div>
+      </a>
+
+      <!-- Product 2: Mechanical Keyboard -->
+      <a href="#" class="bg-white rounded-2xl overflow-hidden product-card">
+        <div class="relative aspect-square p-6 bg-gray-100 flex items-center justify-center">
+          <span class="absolute top-3 left-3 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full z-10">SAVE 20%</span>
+          <svg class="w-24 h-24 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M20 5H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 5H5v-2h2v2zm0-3H5v-2h2v2zm0-3H5V8h2v2zm10 6h-8v-2h8v2zm0-3h-2v-2h2v2zm0-3h-2V8h2v2zm3 6h-2v-2h2v2zm0-3h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-sm md:text-base">Keychron Q1 Pro</h3>
+          <p class="text-gray-500 text-xs md:text-sm mt-1">Mechanical Keyboard | RGB</p>
+          <div class="flex gap-1.5 mt-3">
+            <button type="button" class="w-4 h-4 md:w-5 md:h-5 rounded-full border border-gray-300 color-swatch" style="background-color:#1a1a1a" title="Black" aria-label="Black"></button>
+            <button type="button" class="w-4 h-4 md:w-5 md:h-5 rounded-full border border-gray-300 color-swatch" style="background-color:#6b7280" title="Silver" aria-label="Silver"></button>
+          </div>
+        </div>
+      </a>
+
+      <!-- Product 3: SSD -->
+      <a href="#" class="bg-white rounded-2xl overflow-hidden product-card">
+        <div class="relative aspect-square p-6 bg-gray-100 flex items-center justify-center">
+          <svg class="w-24 h-24 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1 2v2h2V4H7zm4 0v2h2V4h-2zm4 0v2h2V4h-2zM6 8v8h12V8H6zm1 2h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-9 4h10v2H6v-2z"/></svg>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-sm md:text-base">Samsung 990 Pro SSD</h3>
+          <p class="text-gray-500 text-xs md:text-sm mt-1">2TB NVMe M.2 | 7,450 MB/s</p>
+        </div>
+      </a>
+
+      <!-- Product 4: RAM -->
+      <a href="#" class="bg-white rounded-2xl overflow-hidden product-card">
+        <div class="relative aspect-square p-6 bg-gray-100 flex items-center justify-center">
+          <svg class="w-24 h-24 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2H7C5.9 5 5 5.9 5 7v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z"/></svg>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-sm md:text-base">Corsair Vengeance DDR5</h3>
+          <p class="text-gray-500 text-xs md:text-sm mt-1">32GB Kit | 6000MHz</p>
+          <div class="flex gap-1.5 mt-3">
+            <button type="button" class="w-4 h-4 md:w-5 md:h-5 rounded-full border border-gray-300 color-swatch" style="background-color:#1a1a1a" title="Black" aria-label="Black"></button>
+            <button type="button" class="w-4 h-4 md:w-5 md:h-5 rounded-full border border-gray-300 color-swatch" style="background-color:#f0f0f0" title="White" aria-label="White"></button>
+          </div>
+        </div>
+      </a>
+
+      <!-- Product 5: Monitor -->
+      <a href="#" class="bg-white rounded-2xl overflow-hidden product-card">
+        <div class="relative aspect-square p-6 bg-gray-100 flex items-center justify-center">
+          <svg class="w-24 h-24 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-sm md:text-base">LG 27GP850-B</h3>
+          <p class="text-gray-500 text-xs md:text-sm mt-1">27" QHD | 165Hz | IPS</p>
+          <div class="flex gap-1.5 mt-3">
+            <button type="button" class="w-4 h-4 md:w-5 md:h-5 rounded-full border border-gray-300 color-swatch" style="background-color:#1a1a1a" title="Black" aria-label="Black"></button>
+          </div>
+        </div>
+      </a>
+
+      <!-- Product 6: CPU Cooler -->
+      <a href="#" class="bg-white rounded-2xl overflow-hidden product-card">
+        <div class="relative aspect-square p-6 bg-gray-100 flex items-center justify-center">
+          <svg class="w-24 h-24 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M17 12.5v-1l1.26-.98-.38-1.32-1.57.18-.69-.87.58-1.49-1.15-.82-1.12 1.09h-1.06l-1.12-1.09-1.15.82.57 1.49-.69.87-1.57-.18-.38 1.32L12 11.5v1l-1.26.98.38 1.32 1.57-.18.69.87-.58 1.49 1.15.82 1.12-1.09h1.06l1.12 1.09 1.15-.82-.57-1.49.69-.87 1.57.18.38-1.32L17 12.5zM13 14c-.83 0-1.5-.67-1.5-1.5S12.17 11 13 11s1.5.67 1.5 1.5S13.83 14 13 14z"/></svg>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-sm md:text-base">Noctua NH-D15</h3>
+          <p class="text-gray-500 text-xs md:text-sm mt-1">Dual Tower CPU Cooler</p>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="text-center mt-8">
+      <a href="#" class="inline-block bg-blue-700 text-white font-semibold px-8 py-3 rounded-full hover:bg-blue-600 transition-colors btn-primary">
+        View All Products
+      </a>
+    </div>
+  </div>
+</section>
+</body>
+</html>

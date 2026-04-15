@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<section th:fragment="shopByCategory" class="py-12 px-4 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-black text-center mb-8">Shop by Category</h2>
+
+    <div class="grid grid-cols-2 gap-3">
+      <a href="#" class="relative aspect-[4/3] rounded-2xl overflow-hidden category-card group bg-gradient-to-br from-slate-800 to-slate-600 flex items-end p-4">
+        <div class="absolute inset-0 flex items-center justify-center opacity-20">
+          <svg class="w-32 h-32 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+        <div class="absolute bottom-4 left-4">
+          <h3 class="text-white text-xl md:text-2xl font-bold">Laptops</h3>
+        </div>
+      </a>
+
+      <a href="#" class="relative aspect-[4/3] rounded-2xl overflow-hidden category-card group bg-gradient-to-br from-blue-900 to-blue-700 flex items-end p-4">
+        <div class="absolute inset-0 flex items-center justify-center opacity-20">
+          <svg class="w-32 h-32 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M20 5H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 5H5v-2h2v2zm0-3H5v-2h2v2zm0-3H5V8h2v2zm10 6h-8v-2h8v2zm0-3h-2v-2h2v2zm0-3h-2V8h2v2zm3 6h-2v-2h2v2zm0-3h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+        <div class="absolute bottom-4 left-4">
+          <h3 class="text-white text-xl md:text-2xl font-bold">Keyboards</h3>
+        </div>
+      </a>
+
+      <a href="#" class="relative aspect-[4/3] rounded-2xl overflow-hidden category-card group bg-gradient-to-br from-indigo-900 to-indigo-700 flex items-end p-4">
+        <div class="absolute inset-0 flex items-center justify-center opacity-20">
+          <svg class="w-32 h-32 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M13 1.07V9h7c0-4.08-3.05-7.44-7-7.93zM4 15c0 4.42 3.58 8 8 8s8-3.58 8-8v-4H4v4zm7-13.93C7.05 1.56 4 4.92 4 9h7V1.07z"/></svg>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+        <div class="absolute bottom-4 left-4">
+          <h3 class="text-white text-xl md:text-2xl font-bold">Mice</h3>
+        </div>
+      </a>
+
+      <a href="#" class="relative aspect-[4/3] rounded-2xl overflow-hidden category-card group bg-gradient-to-br from-cyan-900 to-cyan-700 flex items-end p-4">
+        <div class="absolute inset-0 flex items-center justify-center opacity-20">
+          <svg class="w-32 h-32 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2H7C5.9 5 5 5.9 5 7v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z"/></svg>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+        <div class="absolute bottom-4 left-4">
+          <h3 class="text-white text-xl md:text-2xl font-bold">Components</h3>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+</body>
+</html>

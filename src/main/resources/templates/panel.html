@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account — TechZone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body class="min-h-screen bg-gray-50">
+
+  <div th:replace="~{fragments/header :: header}"></div>
+
+  <div class="pt-28 max-w-6xl mx-auto px-4 pb-16">
+
+    <!-- Breadcrumb -->
+    <p class="text-sm text-gray-400 mb-6">
+      <a href="/" class="hover:text-blue-700 transition-colors">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-gray-700 font-medium">My Account</span>
+    </p>
+
+    <div class="flex flex-col lg:flex-row gap-8">
+
+      <!-- ── Sidebar ── -->
+      <aside class="w-full lg:w-60 shrink-0">
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+
+          <!-- User info -->
+          <div class="bg-gradient-to-br from-blue-700 to-blue-900 p-5 text-white text-center">
+            <div class="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center text-2xl font-black mx-auto mb-3">JD</div>
+            <p class="font-bold text-base">John Doe</p>
+            <p class="text-blue-200 text-xs mt-0.5">john.doe@email.com</p>
+            <span class="inline-block mt-2 bg-yellow-400 text-yellow-900 text-xs font-bold px-2 py-0.5 rounded-full">PRO Member</span>
+          </div>
+
+          <!-- Nav -->
+          <nav class="p-3 space-y-0.5 text-sm">
+            <button onclick="showSection('overview')" id="nav-overview"
+              class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-semibold text-white bg-blue-700 transition-colors text-left">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              Overview
+            </button>
+            <button onclick="showSection('orders')" id="nav-orders"
+              class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-semibold text-gray-600 hover:bg-gray-50 transition-colors text-left">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              My Orders
+              <span class="ml-auto bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded-full">4</span>
+            </button>
+            <button onclick="showSection('wishlist')" id="nav-wishlist"
+              class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-semibold text-gray-600 hover:bg-gray-50 transition-colors text-left">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+              Wishlist
+              <span class="ml-auto bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded-full">3</span>
+            </button>
+            <button onclick="showSection('addresses')" id="nav-addresses"
+              class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-semibold text-gray-600 hover:bg-gray-50 transition-colors text-left">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+              Addresses
+            </button>
+            <button onclick="showSection('settings')" id="nav-settings"
+              class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-semibold text-gray-600 hover:bg-gray-50 transition-colors text-left">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              Settings
+            </button>
+
+            <hr class="my-2 border-gray-100"/>
+
+            <a href="/" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-semibold text-red-500 hover:bg-red-50 transition-colors text-left text-sm">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/></svg>
+              Sign Out
+            </a>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- ── Main Content ── -->
+      <div class="flex-1 space-y-6">
+
+        <!-- ══ OVERVIEW ══ -->
+        <div id="section-overview">
+
+          <!-- Stats row -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+              <p class="text-xs text-gray-400 mb-1">Total Orders</p>
+              <p class="text-3xl font-black">12</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+              <p class="text-xs text-gray-400 mb-1">Total Spent</p>
+              <p class="text-3xl font-black text-blue-700">$9,482</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+              <p class="text-xs text-gray-400 mb-1">Wishlist Items</p>
+              <p class="text-3xl font-black">3</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+              <p class="text-xs text-gray-400 mb-1">Pro Points</p>
+              <p class="text-3xl font-black text-yellow-500">948</p>
+            </div>
+          </div>
+
+          <!-- Recent orders -->
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-6">
+            <div class="flex items-center justify-between mb-5">
+              <h2 class="font-black text-lg">Recent Orders</h2>
+              <button onclick="showSection('orders')" class="text-sm text-blue-700 font-semibold hover:underline">View all</button>
+            </div>
+            <div class="space-y-4">
+              <div class="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6 text-slate-400" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="font-semibold text-sm truncate">ASUS ROG Zephyrus G16</p>
+                  <p class="text-xs text-gray-400">Order #TZ-00412 · Apr 10, 2026</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-bold text-sm">$2,799</p>
+                  <span class="text-xs font-semibold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">Delivered</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-50 to-indigo-100 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6 text-indigo-300" fill="currentColor" viewBox="0 0 24 24"><path d="M20 5H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2z"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="font-semibold text-sm truncate">Keychron Q1 Pro Keyboard</p>
+                  <p class="text-xs text-gray-400">Order #TZ-00389 · Mar 28, 2026</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-bold text-sm">$199</p>
+                  <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Shipped</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6 text-blue-300" fill="currentColor" viewBox="0 0 24 24"><path d="M6 2v6H4v4h2v4H2v2h20v-2h-4v-4h2V8h-2V2zm2 0h8v6H8zm0 10h8v4H8z"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="font-semibold text-sm truncate">Samsung 990 Pro 2TB SSD</p>
+                  <p class="text-xs text-gray-400">Order #TZ-00371 · Mar 15, 2026</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-bold text-sm">$189</p>
+                  <span class="text-xs font-semibold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">Delivered</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recommended -->
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+            <h2 class="font-black text-lg mb-5">Recommended for You</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <a href="/product/1" class="group">
+                <div class="bg-gradient-to-br from-violet-50 to-violet-100 rounded-xl aspect-square flex items-center justify-center mb-2 group-hover:scale-105 transition-transform duration-300">
+                  <svg class="w-10 h-10 text-violet-300" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+                </div>
+                <p class="font-semibold text-xs">ASUS Zenbook Pro 14</p>
+                <p class="font-black text-sm text-blue-700">$1,399</p>
+              </a>
+              <a href="/product/1" class="group">
+                <div class="bg-gradient-to-br from-cyan-50 to-cyan-100 rounded-xl aspect-square flex items-center justify-center mb-2 group-hover:scale-105 transition-transform duration-300">
+                  <svg class="w-10 h-10 text-cyan-300" fill="currentColor" viewBox="0 0 24 24"><path d="M13 1.07V9h7c0-4.08-3.05-7.44-7-7.93zM4 15c0 4.42 3.58 8 8 8s8-3.58 8-8v-4H4v4zm7-13.93C7.05 1.56 4 4.92 4 9h7V1.07z"/></svg>
+                </div>
+                <p class="font-semibold text-xs">Logitech G Pro X2</p>
+                <p class="font-black text-sm text-blue-700">$159</p>
+              </a>
+              <a href="/product/1" class="group">
+                <div class="bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl aspect-square flex items-center justify-center mb-2 group-hover:scale-105 transition-transform duration-300">
+                  <svg class="w-10 h-10 text-amber-300" fill="currentColor" viewBox="0 0 24 24"><path d="M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2H7C5.9 5 5 5.9 5 7v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z"/></svg>
+                </div>
+                <p class="font-semibold text-xs">Corsair DDR5 32GB</p>
+                <p class="font-black text-sm text-blue-700">$129</p>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ ORDERS ══ -->
+        <div id="section-orders" class="hidden">
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+            <h2 class="font-black text-lg mb-6">My Orders</h2>
+            <div class="space-y-4">
+              <!-- Order 1 -->
+              <div class="border border-gray-100 rounded-2xl p-4">
+                <div class="flex items-start justify-between mb-3">
+                  <div>
+                    <p class="font-bold text-sm">Order #TZ-00412</p>
+                    <p class="text-xs text-gray-400">Placed Apr 10, 2026 · 1 item</p>
+                  </div>
+                  <span class="text-xs font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full">Delivered</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6 text-slate-400" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-semibold text-sm">ASUS ROG Zephyrus G16</p>
+                    <p class="text-xs text-gray-400">Eclipse Gray · 32GB · 2TB</p>
+                  </div>
+                  <p class="font-black text-sm shrink-0">$2,799</p>
+                </div>
+                <div class="flex gap-2 mt-4">
+                  <button class="text-xs font-semibold text-blue-700 border border-blue-200 px-3 py-1.5 rounded-lg hover:bg-blue-50 transition-colors">Track Order</button>
+                  <button class="text-xs font-semibold text-gray-600 border border-gray-200 px-3 py-1.5 rounded-lg hover:bg-gray-50 transition-colors">Return Item</button>
+                </div>
+              </div>
+              <!-- Order 2 -->
+              <div class="border border-gray-100 rounded-2xl p-4">
+                <div class="flex items-start justify-between mb-3">
+                  <div>
+                    <p class="font-bold text-sm">Order #TZ-00389</p>
+                    <p class="text-xs text-gray-400">Placed Mar 28, 2026 · 2 items</p>
+                  </div>
+                  <span class="text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">Shipped</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-50 to-indigo-100 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6 text-indigo-300" fill="currentColor" viewBox="0 0 24 24"><path d="M20 5H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2z"/></svg>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-semibold text-sm">Keychron Q1 Pro + Logitech G Pro X2</p>
+                    <p class="text-xs text-gray-400">2 items</p>
+                  </div>
+                  <p class="font-black text-sm shrink-0">$358</p>
+                </div>
+                <div class="flex gap-2 mt-4">
+                  <button class="text-xs font-semibold text-blue-700 border border-blue-200 px-3 py-1.5 rounded-lg hover:bg-blue-50 transition-colors">Track Order</button>
+                </div>
+              </div>
+              <!-- Order 3 -->
+              <div class="border border-gray-100 rounded-2xl p-4">
+                <div class="flex items-start justify-between mb-3">
+                  <div>
+                    <p class="font-bold text-sm">Order #TZ-00371</p>
+                    <p class="text-xs text-gray-400">Placed Mar 15, 2026 · 1 item</p>
+                  </div>
+                  <span class="text-xs font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full">Delivered</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6 text-blue-300" fill="currentColor" viewBox="0 0 24 24"><path d="M6 2v6H4v4h2v4H2v2h20v-2h-4v-4h2V8h-2V2zm2 0h8v6H8zm0 10h8v4H8z"/></svg>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-semibold text-sm">Samsung 990 Pro 2TB SSD</p>
+                    <p class="text-xs text-gray-400">M.2 NVMe PCIe 4.0</p>
+                  </div>
+                  <p class="font-black text-sm shrink-0">$189</p>
+                </div>
+                <div class="flex gap-2 mt-4">
+                  <button class="text-xs font-semibold text-gray-600 border border-gray-200 px-3 py-1.5 rounded-lg hover:bg-gray-50 transition-colors">Return Item</button>
+                </div>
+              </div>
+              <!-- Order 4 -->
+              <div class="border border-gray-100 rounded-2xl p-4">
+                <div class="flex items-start justify-between mb-3">
+                  <div>
+                    <p class="font-bold text-sm">Order #TZ-00348</p>
+                    <p class="text-xs text-gray-400">Placed Feb 20, 2026 · 1 item</p>
+                  </div>
+                  <span class="text-xs font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full">Delivered</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-50 to-cyan-100 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6 text-cyan-300" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-semibold text-sm">LG 27GP850-B Monitor 27"</p>
+                    <p class="text-xs text-gray-400">QHD 165Hz IPS</p>
+                  </div>
+                  <p class="font-black text-sm shrink-0">$349</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ WISHLIST ══ -->
+        <div id="section-wishlist" class="hidden">
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+            <h2 class="font-black text-lg mb-6">Wishlist</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="border border-gray-100 rounded-2xl p-4 flex gap-4">
+                <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-red-50 to-red-100 flex items-center justify-center shrink-0">
+                  <svg class="w-8 h-8 text-red-300" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+                </div>
+                <div class="flex-1">
+                  <p class="text-xs text-blue-600 font-semibold">MSI</p>
+                  <p class="font-bold text-sm">Titan GT77 HX</p>
+                  <p class="font-black text-blue-700 mt-1">$3,299</p>
+                  <button onclick="addToCart()" class="mt-2 text-xs bg-blue-700 text-white font-semibold px-3 py-1.5 rounded-lg hover:bg-blue-600 transition-colors">Add to Cart</button>
+                </div>
+              </div>
+              <div class="border border-gray-100 rounded-2xl p-4 flex gap-4">
+                <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-emerald-50 to-emerald-100 flex items-center justify-center shrink-0">
+                  <svg class="w-8 h-8 text-emerald-300" fill="currentColor" viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+                </div>
+                <div class="flex-1">
+                  <p class="text-xs text-blue-600 font-semibold">RAZER</p>
+                  <p class="font-bold text-sm">Blade 16 (2025)</p>
+                  <p class="font-black text-blue-700 mt-1">$2,249</p>
+                  <button onclick="addToCart()" class="mt-2 text-xs bg-blue-700 text-white font-semibold px-3 py-1.5 rounded-lg hover:bg-blue-600 transition-colors">Add to Cart</button>
+                </div>
+              </div>
+              <div class="border border-gray-100 rounded-2xl p-4 flex gap-4">
+                <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-violet-50 to-violet-100 flex items-center justify-center shrink-0">
+                  <svg class="w-8 h-8 text-violet-300" fill="currentColor" viewBox="0 0 24 24"><path d="M6 2v6H4v4h2v4H2v2h20v-2h-4v-4h2V8h-2V2zm2 0h8v6H8zm0 10h8v4H8z"/></svg>
+                </div>
+                <div class="flex-1">
+                  <p class="text-xs text-blue-600 font-semibold">NVIDIA</p>
+                  <p class="font-bold text-sm">RTX 5090 Founders Edition</p>
+                  <p class="font-black text-blue-700 mt-1">$1,999</p>
+                  <button onclick="addToCart()" class="mt-2 text-xs bg-blue-700 text-white font-semibold px-3 py-1.5 rounded-lg hover:bg-blue-600 transition-colors">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ ADDRESSES ══ -->
+        <div id="section-addresses" class="hidden">
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="font-black text-lg">Saved Addresses</h2>
+              <button class="text-sm bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl hover:bg-blue-600 transition-colors">+ Add New</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="border-2 border-blue-600 bg-blue-50 rounded-2xl p-4 relative">
+                <span class="absolute top-3 right-3 text-xs font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">Default</span>
+                <p class="font-bold text-sm mb-1">Home</p>
+                <p class="text-sm text-gray-600">John Doe</p>
+                <p class="text-sm text-gray-600">12 Elm Street, Apt 4B</p>
+                <p class="text-sm text-gray-600">New York, NY 10001</p>
+                <p class="text-sm text-gray-600">United States</p>
+                <div class="flex gap-3 mt-3">
+                  <button class="text-xs text-blue-700 font-semibold hover:underline">Edit</button>
+                  <button class="text-xs text-red-500 font-semibold hover:underline">Delete</button>
+                </div>
+              </div>
+              <div class="border border-gray-100 rounded-2xl p-4">
+                <p class="font-bold text-sm mb-1">Office</p>
+                <p class="text-sm text-gray-600">John Doe</p>
+                <p class="text-sm text-gray-600">350 5th Avenue, Floor 22</p>
+                <p class="text-sm text-gray-600">New York, NY 10118</p>
+                <p class="text-sm text-gray-600">United States</p>
+                <div class="flex gap-3 mt-3">
+                  <button class="text-xs text-blue-700 font-semibold hover:underline">Edit</button>
+                  <button class="text-xs text-blue-700 font-semibold hover:underline">Set as Default</button>
+                  <button class="text-xs text-red-500 font-semibold hover:underline">Delete</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ SETTINGS ══ -->
+        <div id="section-settings" class="hidden space-y-5">
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+            <h2 class="font-black text-lg mb-5">Personal Information</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-gray-500 mb-1">First Name</label>
+                <input type="text" value="John" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 transition-colors" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-500 mb-1">Last Name</label>
+                <input type="text" value="Doe" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 transition-colors" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-gray-500 mb-1">Email</label>
+                <input type="email" value="john.doe@email.com" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 transition-colors" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-500 mb-1">Phone</label>
+                <input type="tel" value="+1 212 555 0198" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 transition-colors" />
+              </div>
+            </div>
+            <button class="mt-5 bg-blue-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl hover:bg-blue-600 transition-colors btn-primary">Save Changes</button>
+          </div>
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+            <h2 class="font-black text-lg mb-5">Change Password</h2>
+            <div class="space-y-4 max-w-sm">
+              <div>
+                <label class="block text-xs font-semibold text-gray-500 mb-1">Current Password</label>
+                <input type="password" placeholder="••••••••" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 transition-colors" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-500 mb-1">New Password</label>
+                <input type="password" placeholder="••••••••" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 transition-colors" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-500 mb-1">Confirm New Password</label>
+                <input type="password" placeholder="••••••••" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-600 transition-colors" />
+              </div>
+            </div>
+            <button class="mt-5 bg-blue-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl hover:bg-blue-600 transition-colors btn-primary">Update Password</button>
+          </div>
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+            <h2 class="font-black text-lg mb-4">Notifications</h2>
+            <div class="space-y-3 text-sm">
+              <label class="flex items-center justify-between cursor-pointer">
+                <span class="text-gray-700">Order updates</span>
+                <input type="checkbox" checked class="w-4 h-4 accent-blue-600" />
+              </label>
+              <label class="flex items-center justify-between cursor-pointer">
+                <span class="text-gray-700">Promotions &amp; deals</span>
+                <input type="checkbox" checked class="w-4 h-4 accent-blue-600" />
+              </label>
+              <label class="flex items-center justify-between cursor-pointer">
+                <span class="text-gray-700">New product launches</span>
+                <input type="checkbox" class="w-4 h-4 accent-blue-600" />
+              </label>
+              <label class="flex items-center justify-between cursor-pointer">
+                <span class="text-gray-700">Newsletter</span>
+                <input type="checkbox" class="w-4 h-4 accent-blue-600" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+
+  <script>
+    const sections = ['overview', 'orders', 'wishlist', 'addresses', 'settings'];
+
+    function showSection(name) {
+      sections.forEach(s => {
+        document.getElementById('section-' + s).classList.add('hidden');
+        const btn = document.getElementById('nav-' + s);
+        btn.classList.remove('text-white', 'bg-blue-700');
+        btn.classList.add('text-gray-600', 'hover:bg-gray-50');
+      });
+      document.getElementById('section-' + name).classList.remove('hidden');
+      const active = document.getElementById('nav-' + name);
+      active.classList.remove('text-gray-600', 'hover:bg-gray-50');
+      active.classList.add('text-white', 'bg-blue-700');
+    }
+  </script>
+
+</body>
+</html>
