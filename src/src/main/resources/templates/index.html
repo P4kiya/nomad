@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nomad Goods</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body class="min-h-screen bg-white">
+
+  <div th:replace="~{fragments/header :: header}"></div>
+
+  <main>
+    <div th:replace="~{fragments/hero :: hero}"></div>
+    <div th:replace="~{fragments/shop-by-category :: shopByCategory}"></div>
+    <div th:replace="~{fragments/everyday-essentials :: everydayEssentials}"></div>
+    <div th:replace="~{fragments/new-apple-gear :: newAppleGear}"></div>
+    <div th:replace="~{fragments/rocky-point-band :: rockyPointBand}"></div>
+    <div th:replace="~{fragments/category-cards :: categoryCards}"></div>
+    <div th:replace="~{fragments/ceo-quote :: ceoQuote}"></div>
+    <div th:replace="~{fragments/horween-leather :: horweenLeather}"></div>
+    <div th:replace="~{fragments/shop-all-leather :: shopAllLeather}"></div>
+    <div th:replace="~{fragments/community :: community}"></div>
+    <div th:replace="~{fragments/about-environment :: aboutEnvironment}"></div>
+    <div th:replace="~{fragments/footer :: footer}"></div>
+  </main>
+
+</body>
+</html>
