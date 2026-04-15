@@ -1,0 +1,20 @@
+# Maven
+spring/target/
+spring/.mvn/repository/
+*.class
+
+# Node / Next.js
+nextjs/node_modules/
+nextjs/.next/
+nextjs/out/
+nextjs/.env*
+nextjs/tsconfig.tsbuildinfo
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
